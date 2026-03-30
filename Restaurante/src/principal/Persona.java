@@ -10,6 +10,10 @@ public class Persona {
 	private String documento; 
 	private int telefono;
 	
+	public Persona() {
+		
+	}
+	
 	public Persona(String primerNombre,String segundoNombre,String primerApellido, String segundoApellido, int telefono) {
 		this.setSegundoNombre(segundoNombre);
 		this.setSegundoNombre(segundoNombre);

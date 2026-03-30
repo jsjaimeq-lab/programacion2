@@ -1,7 +1,5 @@
 package principal;
 import java.util.Scanner;
-import principal.BaseDatos;
-import java.util.HashMap;
 
 public class Login {
 
@@ -11,13 +9,23 @@ public class Login {
 	private String email;
 	private String contrasena;
 	
+	public Login() {
+	}
+	
+	public Login(String email,String contrasena) {
+		this.setEmail(email);
+		this.setContrasena(contrasena);
+	}
+	
 	public void inicioSesionCliente() {
+		
+		System.out.println(" Inicio de sesion ");
 		
 		System.out.println("ingrese el correo");
 		this.email = entrada.next();
 		
 		System.out.println("Ingrese su contraseña");
-		this.contrasena = entrada.nextLine();
+		this.contrasena = entrada.next();
 		
 		
 	}
@@ -26,8 +34,36 @@ public class Login {
 		
 		boolean retorno = false; 
 		for(Cliente cliente: BaseDatos.datosClientes) {
-			retorno = (cliente.getInformacionAcceso().containsKey(this.contrasena) && cliente.getInformacionAcceso().containsValue(this.email))? true : false; 
+			retorno = (cliente.getInformacionAcceso().containsKey(this.email) && cliente.getInformacionAcceso().containsValue(this.contrasena))? true : false; 
 		}
 		return retorno;
 	}
+	
+
+	public String getEmail() {
+		return email;
+	}
+
+	public void setEmail(String email) {
+		this.email = email;
+	}
+
+	public String getContrasena() {
+		return contrasena;
+	}
+
+	public void setContrasena(String contrasena) {
+		this.contrasena = contrasena;
+	}
+	
 }
+
+
+
+
+
+
+
+
+
+

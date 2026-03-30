@@ -5,6 +5,10 @@ public class Cliente extends Persona{
 	
 	public HashMap<String,String> informacionAcceso = new HashMap<>();
 	
+	public Cliente() {
+		super();
+	}
+	
 	public Cliente(String primerNombre,String segundoNombre,String primerApellido, String segundoApellido, int telefono,HashMap<String,String> informacionAcceso) {
 		super(primerNombre,segundoNombre,primerApellido,segundoApellido,telefono);
 		this.setInformacionAcceso(informacionAcceso);

@@ -13,32 +13,47 @@ public class Principal {
 		Scanner entrada = new Scanner(System.in);
 		
 		Login inicioSesion = new Login();
+		Registro registroClienteNuevo = new Registro();
 		
-		short i = 1; 
-		short opcion;
-		while(i == 1) {
+		short opcion = 1;
+		while(opcion > 0) {
 			
 			
-			System.out.println("1: Inicio Sesion ");
-			System.out.println("2: Registro");
-			opcion = entrada.nextShort();
 			
 			switch(opcion) {
-			
-				case 1 : 
-					inicioSesion.inicioSesionCliente();;
+				case 1:
+					System.out.println("----Pagina principal----");
+					System.out.println("2: Inicio Sesion ");
+					System.out.println("3: Registro");
+					opcion = entrada.nextShort();
+					break;
+					
+				case 2 : 
+					inicioSesion.inicioSesionCliente();
 					if(inicioSesion.validacionInicioSesion()) {
-						opcion = 3; 
+						opcion = 4;
+						continue;
 					}else {
 						System.err.println(" el usuario no se encuentra registrado ");
-						opcion = 2; 
+						opcion = 1;
 					};
-				case 2: 
-						
+					break;
+					
+				case 3: 
+					registroClienteNuevo.registroUsuario();
+					opcion = 4;
+					
+				case 4: 
+					System.out.println("Menu para salir es 0"); 
+					opcion = entrada.nextShort();
+					break;
+					
+				default : System.out.println("error en el programa");
 			}
 			
 		}
-		
+		System.out.println(" se termino el programa ");
+		entrada.close();
 	}
 
 }

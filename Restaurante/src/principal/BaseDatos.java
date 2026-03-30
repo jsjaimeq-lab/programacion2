@@ -1,7 +1,5 @@
 package principal;
 import java.util.ArrayList;
-import principal.Cliente;
-
 
 public class BaseDatos {
 	
